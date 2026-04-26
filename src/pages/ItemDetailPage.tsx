@@ -1,6 +1,6 @@
 import { ArrowLeft, Heart } from 'lucide-react'
 import { useDispatch, useSelector } from 'react-redux'
-import { Link, useParams } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Badge } from '../components/ui/Badge'
 import { Button } from '../components/ui/Button'
@@ -17,6 +17,7 @@ export default function ItemDetailPage() {
     (state: RootState) => state.catalogPreferences.favoriteIds,
   )
   const item = catalogItems.find((catalogItem) => catalogItem.id === id)
+  const navigate = useNavigate();
 
   if (!item) {
     return (
@@ -35,13 +36,13 @@ export default function ItemDetailPage() {
       initial={{ opacity: 0, y: 8 }}
       transition={{ duration: 0.25 }}
     >
-      <Link
+      <button
         className="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 transition hover:text-cyan-700 dark:text-slate-300 dark:hover:text-cyan-300"
-        to="/"
+        onClick={() => navigate(-1)}
       >
         <ArrowLeft className="h-4 w-4" />
         Back to catalog
-      </Link>
+      </button>
 
       <section className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
         <Card className="overflow-hidden">

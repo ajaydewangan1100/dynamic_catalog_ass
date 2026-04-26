@@ -9,7 +9,7 @@ export interface CatalogPreferencesState {
 }
 
 export const initialCatalogPreferencesState: CatalogPreferencesState = {
-  darkMode: false,
+  darkMode: true,
   favoriteIds: [],
   searchTerm: '',
   selectedCategory: ALL_CATEGORIES,

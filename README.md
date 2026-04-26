@@ -1,73 +1,80 @@
-# React + TypeScript + Vite
+# Dynamic Multi-Category Catalog
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A production-style React catalog application that renders products dynamically from local JSON data. The app groups items by category, supports search and filtering, and displays category-specific product details without hardcoding item attributes.
 
-Currently, two official plugins are available:
+## Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- Redux Toolkit
+- React Redux
+- React Router Dom
+- Framer Motion
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Dynamic category sections for Cars, Bikes, Phones, and Computers
+- Product cards with image, name, category badge, hover effects, and favorites
+- Detail page routing using generated item IDs
+- Dynamic item attributes rendered from `itemprops`
+- Search across item names, categories, and attributes
+- Category filter
+- Dark mode toggle
+- Floating back-to-top button on the home page
+- Responsive mobile-first layout
+- Local JSON data source with no API
 
-## Expanding the ESLint configuration
+## Project Structure
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```text
+src/
+├── assets/
+│   └── data/
+├── components/
+│   ├── category/
+│   ├── product/
+│   ├── shared/
+│   └── ui/
+├── constants/
+├── pages/
+├── store/
+└── types/
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Getting Started
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+```bash
+Install dependencies:
+npm install
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Start the development server:
+npm run dev
+
+Build for production:
+npm run build
+
+Run linting:
+npm run lint
 ```
+
+## Routes
+
+- `/` - Home page with grouped catalog sections
+- `/item/:id` - Item detail page
+
+## State Management
+
+Redux Toolkit manages UI preferences:
+
+- Search term
+- Selected category
+- Dark mode
+- Favorite items
+
+Dark mode and favorites are persisted to `localStorage`.
+
+## Notes
+
+This project intentionally uses local JSON data only. There is no mock API and no data-fetching library.

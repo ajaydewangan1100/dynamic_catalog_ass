@@ -1,6 +1,6 @@
 import { Moon, Search, Sun } from "lucide-react";
 import { useDispatch, useSelector } from "react-redux";
-import { Outlet } from "react-router-dom";
+import { Outlet, useLocation,useNavigate } from "react-router-dom";
 import { useEffect } from "react";
 import { Button } from "../ui/Button";
 import {
@@ -14,6 +14,9 @@ export function AppShell() {
   const { darkMode, searchTerm } = useSelector(
     (state: RootState) => state.catalogPreferences,
   );
+
+  const navigate= useNavigate();
+  const location = useLocation();
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", darkMode);
@@ -31,13 +34,14 @@ export function AppShell() {
               Multi-category product explorer
             </h1>
           </div>
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-            <label className="relative block min-w-0 sm:w-80">
+          <div className="flex w-full items-center gap-2 lg:w-auto">
+            <label className="relative block min-w-0 flex-1 lg:w-80 lg:flex-none">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
               <input
                 className="h-10 w-full rounded-md border border-slate-200 bg-white pl-9 pr-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-100 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:focus:ring-cyan-950"
-                onChange={(event) =>
-                  dispatch(setSearchTerm(event.target.value))
+                onChange={(event) =>{
+                  if(location.pathname !== "/") navigate(-1)
+                  dispatch(setSearchTerm(event.target.value))}
                 }
                 placeholder="Search items, specs, categories"
                 value={searchTerm}
@@ -45,7 +49,7 @@ export function AppShell() {
             </label>
             <Button
               aria-label="Toggle dark mode"
-              className="w-10 px-0"
+              className="w-10 shrink-0 px-0"
               onClick={() => dispatch(toggleDarkMode())}
               type="button">
               {darkMode ? (

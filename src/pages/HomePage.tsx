@@ -1,13 +1,17 @@
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowUp } from "lucide-react";
+import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { CategoryFilter } from "../components/category/CategoryFilter";
 import { CategorySection } from "../components/category/CategorySection";
 import { EmptyState } from "../components/shared/EmptyState";
+import { Button } from "../components/ui/Button";
 import { catalogCategories, catalogItems } from "../constants/catalog";
 import { ALL_CATEGORIES } from "../constants/filters";
 import type { RootState } from "../store/store";
 
 export default function HomePage() {
+  const [showBackToTop, setShowBackToTop] = useState(false);
   const { searchTerm, selectedCategory } = useSelector(
     (state: RootState) => state.catalogPreferences,
   );
@@ -37,6 +41,20 @@ export default function HomePage() {
     {},
   );
   const categoryEntries = Object.entries(groupedItems);
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setShowBackToTop(window.scrollY > 120);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
     <div className="space-y-8">
@@ -97,6 +115,37 @@ export default function HomePage() {
           title="No catalog items found"
         />
       )}
+
+      <footer className="mt-12 flex flex-col gap-4 border-t border-slate-200 py-6 text-sm text-slate-600 dark:border-slate-800 dark:text-slate-300 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p className="font-semibold text-slate-950 dark:text-white">
+            Dynamic Multi-Category Catalog
+          </p>
+          <p className="mt-1">
+            Made with ❤️ by AJAY.
+          </p>
+        </div>
+      </footer>
+
+      <AnimatePresence>
+        {showBackToTop ? (
+          <motion.div
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            className="fixed bottom-5 right-5 z-40 sm:bottom-8 sm:right-8"
+            exit={{ opacity: 0, scale: 0.9, y: 12 }}
+            initial={{ opacity: 0, scale: 0.9, y: 12 }}
+            transition={{ duration: 0.2 }}>
+            <Button
+              aria-label="Scroll to top"
+              className="!h-12 !w-12 !rounded-full !px-0 shadow-lg shadow-slate-950/20 dark:shadow-black/40"
+              onClick={scrollToTop}
+              type="button"
+              variant="primary">
+              <ArrowUp className="h-5 w-5" />
+            </Button>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
     </div>
   );
 }
